@@ -5,8 +5,9 @@
 [Build guide](Documentation/BUILD.md) · [Platform Setup](Documentation/PLATFORM-SETUP.md) · [Hardware](Documentation/HARDWARE-COMPATIBILITY.md) · [Battery diagnostics](Documentation/BATTERY.md) · [Changes](Documentation/RELEASE-NOTES.md) · [Deutsch](README.de.md)
 
 <p align="center">
-  <img src="docs/images/x380-ddr4.webp" width="48%" alt="Two Samsung DDR4 packages soldered to the X380 Yoga motherboard">
-  <img src="docs/images/x380-memtest.webp" width="48%" alt="Memtest86+ showing two 8 GB DDR4-2400 channels with Samsung memory">
+<img width="2560" height="1363" alt="X380_Yoga_Mobo" src="https://github.com/user-attachments/assets/0b2c4ca6-2524-4605-ba88-a64fea172049" />
+<img width="967" height="699" alt="X380_Yoga" src="https://github.com/user-attachments/assets/1c4089f3-9e29-48c0-89da-51a202832287" />
+
 </p>
 
 *The 16 GiB test machine. Left, Samsung DDR4 on the LA-F421P board. Right, an early Memtest86+ run showing both 8 GiB channels. The photo documents detection during a run.*
