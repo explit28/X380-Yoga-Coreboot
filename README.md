@@ -5,12 +5,14 @@
 [Build guide](Documentation/BUILD.md) · [Platform Setup](Documentation/PLATFORM-SETUP.md) · [Hardware](Documentation/HARDWARE-COMPATIBILITY.md) · [Battery diagnostics](Documentation/BATTERY.md) · [Changes](Documentation/RELEASE-NOTES.md) · [Deutsch](README.de.md)
 
 <p align="center">
-<img width="2560" height="1363" alt="X380_Yoga_Mobo" src="https://github.com/user-attachments/assets/0b2c4ca6-2524-4605-ba88-a64fea172049" />
-<img width="967" height="699" alt="X380_Yoga" src="https://github.com/user-attachments/assets/1c4089f3-9e29-48c0-89da-51a202832287" />
-
+  <img src="https://github.com/user-attachments/assets/1c4089f3-9e29-48c0-89da-51a202832287" width="65%" alt="Lenovo ThinkPad X380 Yoga">
 </p>
 
-*The 16 GiB test machine. Left, Samsung DDR4 on the LA-F421P board. Right, an early Memtest86+ run showing both 8 GiB channels. The photo documents detection during a run.*
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/0b2c4ca6-2524-4605-ba88-a64fea172049" width="100%" alt="LA-F421P motherboard">
+</p>
+
+*Lenovo ThinkPad X380 Yoga (top) and LA-F421P motherboard (bottom).*
 
 The X380 Yoga originally booted with half its installed memory available. The [upstream board variant](https://github.com/coreboot/coreboot/tree/e28e52d7d54aef69f7c4400caed830d008406b39/src/mainboard/lenovo/sklkbl_thinkpad/variants/x380_yoga) at this revision chose a single SPD profile. This project reads the board straps, selects the matching DDR4 timings and reports the fitted components to the OS. It also brings up the WWAN PCIe port, improves battery readings and displays the Lenovo EC build ID alongside its release number.
 
