@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/0b2c4ca6-2524-4605-ba88-a64fea172049" width="100%" alt="LA-F421P motherboard">
+<img width="2048" height="1090" alt="X380_Yoga_Mobo_SPI" src="https://github.com/user-attachments/assets/20094fcd-8565-4484-a2df-f47d98ea1e6d" />
 </p>
 
 *Lenovo ThinkPad X380 Yoga (top) and LA-F421P motherboard (bottom).*
