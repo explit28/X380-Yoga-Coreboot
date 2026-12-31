@@ -9,10 +9,10 @@ Auf dem Testgerät mit i7-8650U erkannte die ursprüngliche Konfiguration nur 8 
 </p>
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/0b2c4ca6-2524-4605-ba88-a64fea172049" width="100%" alt="LA-F421P motherboard">
+  <img src="https://github.com/user-attachments/assets/20094fcd-8565-4484-a2df-f47d98ea1e6d" width="100%" alt="LA-F421P-Mainboard mit markiertem Main-BIOS- und Thunderbolt-SPI-Flash">
 </p>
 
-*Lenovo ThinkPad X380 Yoga (oben) und LA-F421P-Mainboard (unten).*
+*Lenovo ThinkPad X380 Yoga (oben) und LA-F421P-Mainboard mit markierten SPI-Flash-Bausteinen U49 (Main BIOS) und UT2 (Thunderbolt) (unten).*
 
 ## Was die vier Patches ändern
 
@@ -38,3 +38,9 @@ Der Monitor liest den Akku alle 15 Sekunden und zeigt Änderungen sowie auffäll
 Die [englische Anleitung](Documentation/BUILD.md) beschreibt den Aufbau in einem separaten coreboot-Verzeichnis. Die persönliche Zuordnung von Seriennummer, Modell, SKU, Mainboard-Seriennummer und UUID erfolgt lokal mit `coreboot-profile.py`. Das öffentliche Konfigurationsfragment ersetzt keine geprüfte Gerätekonfiguration.
 
 **Kein fertiges ROM enthalten.** Bei früheren Builds lagen die Flashbereiche an unterschiedlichen Adressen. Vor jedem Update müssen Position und Größe auf dem Gerät und im neuen Image übereinstimmen. Bewahre die Sicherung des eigenen Chips und die Geräteprofile privat auf.
+
+## Dokumentation und Handbücher
+
+- [Lenovo X380 Yoga – Hardware Maintenance Manual (HMM) und Benutzerhandbuch](https://pcsupport.lenovo.com/us/en/products/laptops-and-netbooks/thinkpad-x-series-laptops/thinkpad-x380-yoga/20lj/document-userguide) – offizielle Lenovo-Dokumentation für die Maschinentypen 20LH und 20LJ.
+- Compal STORM3 / LA-F421P Rev. 1.0 – Mainboard-Schaltplan (hier nicht bereitgestellt).
+- [LA-F421P – Schaltplan und CAD-Boardview](https://enginerys.com/board/la-f421p/) · [Alternative Boardview-Quelle](https://hanizet.com/board/la-f421p/) – externe Drittanbieter; Downloadzugang und Weiterverbreitungsrechte wurden nicht überprüft.
