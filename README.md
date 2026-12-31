@@ -44,6 +44,7 @@ Follow the [build guide](Documentation/BUILD.md) in a fresh checkout. If you alr
 
 - [Lenovo X380 Yoga Hardware Maintenance Manual (HMM) and User Guide](https://pcsupport.lenovo.com/us/en/products/laptops-and-netbooks/thinkpad-x-series-laptops/thinkpad-x380-yoga/20lj/document-userguide) — official Lenovo documentation for machine types 20LH and 20LJ.
 - Compal STORM3 / LA-F421P Rev. 1.0 — motherboard schematic reference (not distributed here).
+- [LA-F421P schematic and CAD boardview archive](https://enginerys.com/board/la-f421p/) · [Alternative boardview source](https://hanizet.com/board/la-f421p/) — external third-party references; download access and redistribution rights have not been verified.
 
 ## Source and credits
 
