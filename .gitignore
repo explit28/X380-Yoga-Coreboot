@@ -1,0 +1,21 @@
+# Keep local inputs and identifiers out of the public tree.
+profiles/
+Backups/
+build/
+private/
+coreboot/
+.config*
+*.conf
+system_uuid
+*.bin
+*.rom
+*.fd
+*.aml
+*.dsl
+*.efi
+*.log
+*.dump
+*.pem
+*.key
+__pycache__/
+*.pyc

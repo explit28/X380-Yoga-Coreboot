@@ -1,0 +1,42 @@
+diff --git a/src/mainboard/lenovo/sklkbl_thinkpad/Kconfig b/src/mainboard/lenovo/sklkbl_thinkpad/Kconfig
+index 1890dbaa97bdba0bc005a3aba3c9495bd7f95feb..c359ed462b26435c61e60ddebe33cc73d3639bdf 100644
+--- a/src/mainboard/lenovo/sklkbl_thinkpad/Kconfig
++++ b/src/mainboard/lenovo/sklkbl_thinkpad/Kconfig
+@@ -64,6 +64,7 @@ config BOARD_LENOVO_X280
+ 	select HAVE_SPD_IN_CBFS
+ 
+ config BOARD_LENOVO_X380_YOGA
++	select H8_NO_WLAN_SWITCH
+ 	select BOARD_LENOVO_SKLKBL_THINKPAD_COMMON
+ 	select DRIVERS_INTEL_DTBT
+ 	select SOC_INTEL_KABYLAKE
+diff --git a/src/mainboard/lenovo/sklkbl_thinkpad/variants/x380_yoga/gpio.c b/src/mainboard/lenovo/sklkbl_thinkpad/variants/x380_yoga/gpio.c
+index be2b404f0a5be35eb99cfe1903aabbea82ae70f4..c0166f8d1ed1bf765cca32141f10f8ff7cb9d676 100644
+--- a/src/mainboard/lenovo/sklkbl_thinkpad/variants/x380_yoga/gpio.c
++++ b/src/mainboard/lenovo/sklkbl_thinkpad/variants/x380_yoga/gpio.c
+@@ -48,7 +48,7 @@ static const struct pad_config gpio_table[] = {
+ 	PAD_NC(GPP_B3, NONE),
+ 	PAD_NC(GPP_B4, NONE),						/* -TBT_PLUG_EVENT */
+ 	PAD_NC(GPP_B5, NONE),						/* -CLKREQ_PCIE0 (unused) */
+-	PAD_NC(GPP_B6, NONE),						/* -CLKREQ_PCIE1 (unused) */
++	PAD_CFG_NF(GPP_B6, NONE, DEEP, NF1),				/* -CLKREQ_PCIE11 (WWAN) */
+ 	PAD_CFG_NF(GPP_B7, NONE, DEEP, NF1),				/* -CLKREQ_PCIE2 (WLAN) */
+ 	PAD_CFG_NF(GPP_B8, NONE, DEEP, NF1),				/* -CLKREQ_PCIE3 (GBE) */
+ 	PAD_CFG_NF(GPP_B9, NONE, DEEP, NF1),				/* -CLKREQ_PCIE4 (NVMe) */
+diff --git a/src/mainboard/lenovo/sklkbl_thinkpad/variants/x380_yoga/overridetree.cb b/src/mainboard/lenovo/sklkbl_thinkpad/variants/x380_yoga/overridetree.cb
+index 4f4a66a8e9458fec96ecfc132bb6c5acacb8c598..5de7aae7c39d7824bce4428f40a4eed4d1beca8e 100644
+--- a/src/mainboard/lenovo/sklkbl_thinkpad/variants/x380_yoga/overridetree.cb
++++ b/src/mainboard/lenovo/sklkbl_thinkpad/variants/x380_yoga/overridetree.cb
+@@ -154,5 +154,12 @@ chip soc/intel/skylake
+ 				device pci 00.0 on end
+ 			end
+ 		end
++
++		# M.2 WWAN x1 (CLKOUT1 / CLKREQ1)
++		device ref pcie_rp12 on
++			register "PcieRpClkReqSupport[11]"	= "true"
++			register "PcieRpClkReqNumber[11]"	= "1"
++			register "PcieRpClkSrcNumber[11]"	= "1"
++		end
+ 	end
+ end

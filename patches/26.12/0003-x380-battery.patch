@@ -1,0 +1,74 @@
+diff --git a/src/ec/lenovo/h8/acpi/battery.asl b/src/ec/lenovo/h8/acpi/battery.asl
+index de5793a06bf4186894514e464d75dd5bf18f1423..58ec1bcba4e6da07fd995e55d82b1909ea617492 100644
+--- a/src/ec/lenovo/h8/acpi/battery.asl
++++ b/src/ec/lenovo/h8/acpi/battery.asl
+@@ -84,11 +84,18 @@ Field (ERAM, ByteAcc, NoLock, Preserve)
+ Method(BPAG, 1, NotSerialized)
+ {
+ 	PAGE = Arg0
+-#ifdef BATTERY_PAGE_DELAY_MS
++#if CONFIG(BOARD_LENOVO_X380_YOGA)
++	Sleep(20)
++#elif defined(BATTERY_PAGE_DELAY_MS)
+ 	Sleep(BATTERY_PAGE_DELAY_MS)
+ #endif
+ }
+ 
++#if CONFIG(BOARD_LENOVO_X380_YOGA)
++/* BAT0 BAMA bit 15 from the last information query; 0xff means unknown. */
++Name (X0BU, 0xff)
++#endif
++
+ /* Arg0: Battery
+  * Arg1: Battery Status Package
+  * Arg2: charging
+@@ -98,9 +105,20 @@ Method(BSTA, 4, NotSerialized)
+ {
+ 	Acquire(ECLK, 0xffff)
+ 	Local0 = 0
++#if CONFIG(BOARD_LENOVO_X380_YOGA)
++	/* Avoid switching to page 1 when BAT0's power unit is already known. */
++	If ((Arg0 == Zero) && (X0BU != 0xff)) {
++		Local1 = X0BU
++	} Else {
++		^BPAG(Arg0 | 1)
++		Local1 = BAMA
++		Local1 >>= 0x0f
++	}
++#else
+ 	^BPAG(Arg0 | 1) /* Battery management */
+ 	Local1 = BAMA
+ 	Local1 >>= 0x0f
++#endif
+ 	^BPAG(Arg0) /* Battery dynamic information */
+ 
+ 	/*
+@@ -235,6 +253,12 @@ Method(BINX, 2, Serialized)
+ 		Local4 = 200000 / Local3
+ 	}
+ 
++#if CONFIG(BOARD_LENOVO_X380_YOGA)
++	/* Use the same conversion for BAT0 status as for _BIX and _BIF. */
++	If (Arg1 == Zero) {
++		X0BU = Local0
++	}
++#endif
+ 	Arg0 [0x01] = Local0 ^ 1	// Power Unit
+ 	Arg0 [0x02] = Local1		// Design Capacity
+ 	Arg0 [0x03] = Local2		// Last Full Charge Capacity
+diff --git a/src/ec/lenovo/h8/acpi/queries_usbc.asl b/src/ec/lenovo/h8/acpi/queries_usbc.asl
+index e57b390d2bc939383c0950d0ba421f68a1384092..ab99109f22859eaedc6c2e68270f141f4d5cc4bc 100644
+--- a/src/ec/lenovo/h8/acpi/queries_usbc.asl
++++ b/src/ec/lenovo/h8/acpi/queries_usbc.asl
+@@ -195,6 +195,11 @@ Scope (\_SB.PCI0.LPCB.EC)
+ 	/* Battery 0 attach/detach */
+ 	Method(_Q4A, 0, NotSerialized)
+ 	{
++#if CONFIG(BOARD_LENOVO_X380_YOGA)
++		Acquire(ECLK, 0xffff)
++		X0BU = 0xff
++		Release(ECLK)
++#endif
+ 		Notify(BAT0, 0x81)
+ 	}
+ 

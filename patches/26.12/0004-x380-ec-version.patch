@@ -1,0 +1,174 @@
+diff --git a/src/ec/lenovo/h8/cfr.c b/src/ec/lenovo/h8/cfr.c
+index 21cc117e9ecff365908a91f97e3f8fa6f700ba92..ce18ee464b68d0be8b05a6a4a34251e82a7b39f1 100644
+--- a/src/ec/lenovo/h8/cfr.c
++++ b/src/ec/lenovo/h8/cfr.c
+@@ -1,11 +1,25 @@
+ /* SPDX-License-Identifier: GPL-2.0-only */
+ 
+ #include <drivers/option/cfr_frontend.h>
++#include <stdio.h>
+ #include "h8.h"
+ #include "chip.h"
+ 
+ static void update_version(struct sm_object *new)
+ {
++	if (CONFIG(BOARD_LENOVO_X380_YOGA)) {
++		static char name[sizeof("ec_version_XXXXXXXX")];
++		const char *version = h8_mb_ec_version();
++
++		if (version && version[0]) {
++			/* EDK2 reuses stored strings. Give each EC build its own default. */
++			snprintf(name, sizeof(name), "ec_version_%.8s", version);
++			new->sm_varchar.opt_name = name;
++			new->sm_varchar.default_value = version;
++		}
++		return;
++	}
++
+ 	char *ecfw = malloc(17);
+ 	if (!ecfw)
+ 		return;
+diff --git a/src/ec/lenovo/h8/h8.c b/src/ec/lenovo/h8/h8.c
+index 52c02ef8ef466cdfa72549d6bb3e64caaa7e143c..0b893d60e7a2c3a831070ef5a5be64b05d264fc5 100644
+--- a/src/ec/lenovo/h8/h8.c
++++ b/src/ec/lenovo/h8/h8.c
+@@ -122,6 +122,11 @@ u8 h8_build_id_and_function_spec_version(char *buf, u8 buf_len)
+ 	return i;
+ }
+ 
++__weak const char *h8_mb_ec_version(void)
++{
++	return NULL;
++}
++
+ static void h8_log_ec_version(void)
+ {
+ 	char ecfw[17];
+@@ -208,7 +213,13 @@ static void h8_smbios_strings(struct device *dev, struct smbios_type11 *t)
+ {
+ 	char tpec[] = "IBM ThinkPad Embedded Controller -[                 ]-";
+ 
+-	h8_build_id_and_function_spec_version(tpec + 35, 17);
++	const char *version = h8_mb_ec_version();
++
++	if (version)
++		snprintf(tpec, sizeof(tpec), "IBM ThinkPad Embedded Controller -[%s]-",
++			 version);
++	else
++		h8_build_id_and_function_spec_version(tpec + 35, 17);
+ 
+ 	t->count = smbios_add_string(t->eos, tpec);
+ }
+diff --git a/src/ec/lenovo/h8/h8.h b/src/ec/lenovo/h8/h8.h
+index 0ef285cbf7e505bfb3fd21d34def340edefbdd02..fb8a774e5205484d614ec8d45d5deec746b7078f 100644
+--- a/src/ec/lenovo/h8/h8.h
++++ b/src/ec/lenovo/h8/h8.h
+@@ -41,6 +41,8 @@ bool h8_wwan_nv_enable(void);
+ bool h8_has_wwan(void);
+ 
+ u8 h8_build_id_and_function_spec_version(char *buf, u8 buf_len);
++/* Optional board-specific EC release string, valid throughout ramstage. */
++const char *h8_mb_ec_version(void);
+ void h8_ssdt_generator(const struct device *dev);
+ bool h8_kb_backlight_supported(void);
+ bool h8_has_thinklight(void);
+diff --git a/src/mainboard/lenovo/sklkbl_thinkpad/Makefile.mk b/src/mainboard/lenovo/sklkbl_thinkpad/Makefile.mk
+index 0804d41399ca4946a72e3bf3d5a766cc28ac906b..b2a689ce09b77b70f36f9adc970743f14f4bfbbc 100644
+--- a/src/mainboard/lenovo/sklkbl_thinkpad/Makefile.mk
++++ b/src/mainboard/lenovo/sklkbl_thinkpad/Makefile.mk
+@@ -6,6 +6,7 @@ romstage-y += variants/$(VARIANT_DIR)/memory_init_params.c
+ 
+ ramstage-$(CONFIG_DRIVERS_OPTION_CFR) += cfr.c
+ ramstage-$(CONFIG_VARIANT_HAS_DGPU) += dgpu.c
++ramstage-$(CONFIG_BOARD_LENOVO_X380_YOGA) += variants/x380_yoga/ec_version.c
+ ramstage-y += variants/$(VARIANT_DIR)/gpio.c
+ ramstage-y += variants/$(VARIANT_DIR)/hda_verb.c
+ ramstage-y += ramstage.c
+diff --git a/src/mainboard/lenovo/sklkbl_thinkpad/variants/x380_yoga/ec_version.c b/src/mainboard/lenovo/sklkbl_thinkpad/variants/x380_yoga/ec_version.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..7c12faee120be515741d28f46e3b4d88a5e2d3c1
+--- /dev/null
++++ b/src/mainboard/lenovo/sklkbl_thinkpad/variants/x380_yoga/ec_version.c
+@@ -0,0 +1,82 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++
++#include <ec/lenovo/h8/h8.h>
++#include <smbios.h>
++#include <stdio.h>
++#include <string.h>
++
++/*
++ * Lenovo DS502333, ThinkPad X380 Yoga, ECP ID column (2025-04-24).
++ * All listed EC releases have major version 1. Match the complete ID
++ * because the BIOS and EC revisions can differ within one update.
++ */
++static uint8_t ec_minor_version(const char *id)
++{
++	static const struct {
++		char id[9];
++		uint8_t minor;
++	} versions[] = {
++		{ "R0SHT23W", 7 },
++		{ "R0SHT25W", 9 },
++		{ "R0SHT27W", 11 },
++		{ "R0SHT28W", 12 },
++		{ "R0SHT29W", 13 },
++		{ "R0SHT30W", 14 },
++		{ "R0SHT31W", 15 },
++		{ "R0SHT32W", 16 },
++		{ "R0SHT33W", 17 },
++		{ "R0SHT34W", 18 },
++		{ "R0SHT35W", 19 },
++		{ "R0SHT36W", 20 },
++		{ "R0SHT37W", 21 },
++		{ "R0SHT38W", 22 },
++		{ "R0SHT39W", 23 },
++		{ "R0SHT42W", 26 },
++		{ "R0SHT43W", 27 },
++		{ "R0SHT45W", 29 },
++		{ "R0SHT46W", 30 },
++		{ "R0SHT47W", 31 },
++		{ "R0SHT49W", 33 },
++		{ "R0SHT50W", 34 },
++		{ "R0SHT51W", 35 },
++		{ "R0SHT56W", 40 },
++		{ "R0SHT57W", 41 },
++	};
++
++	for (size_t i = 0; i < ARRAY_SIZE(versions); i++) {
++		if (!strcmp(id, versions[i].id))
++			return versions[i].minor;
++	}
++
++	return 0xff;
++}
++
++static uint8_t read_ec_version(char id[9])
++{
++	/* The H8 helper caches the ID and copies at most the requested length. */
++	const uint8_t len = h8_build_id_and_function_spec_version(id, 8);
++	id[len] = '\0';
++	return ec_minor_version(id);
++}
++
++const char *h8_mb_ec_version(void)
++{
++	static char version[17];
++	char id[9];
++	const uint8_t minor = read_ec_version(id);
++
++	if (minor == 0xff)
++		snprintf(version, sizeof(version), "%s", id);
++	else
++		snprintf(version, sizeof(version), "%s (1.%02u)", id, minor);
++
++	return version;
++}
++
++void smbios_ec_revision(uint8_t *major, uint8_t *minor)
++{
++	char id[9];
++
++	*minor = read_ec_version(id);
++	*major = *minor == 0xff ? 0xff : 1;
++}
