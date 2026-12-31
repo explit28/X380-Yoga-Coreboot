@@ -5,9 +5,14 @@
 Auf dem Testgerät mit i7-8650U erkannte die ursprüngliche Konfiguration nur 8 der verlöteten 16 GiB. Die Speichererkennung liest jetzt die Bestückung über fünf GPIOs aus. Linux meldet zwei Kanäle mit je 8 GiB bei 2400 MT/s.
 
 <p align="center">
-  <img src="docs/images/x380-ddr4.webp" width="48%" alt="Verlöteter Samsung-Speicher auf dem X380 Yoga">
-  <img src="docs/images/x380-memtest.webp" width="48%" alt="Memtest86+ erkennt zweimal 8 GiB DDR4">
+  <img src="https://github.com/user-attachments/assets/1c4089f3-9e29-48c0-89da-51a202832287" width="65%" alt="Lenovo ThinkPad X380 Yoga">
 </p>
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/0b2c4ca6-2524-4605-ba88-a64fea172049" width="100%" alt="LA-F421P motherboard">
+</p>
+
+*Lenovo ThinkPad X380 Yoga (oben) und LA-F421P-Mainboard (unten).*
 
 ## Was die vier Patches ändern
 
