@@ -37,6 +37,11 @@ Follow the [build guide](Documentation/BUILD.md) in a fresh checkout. If you alr
 
 **Before any firmware update**, confirm your exact board and flash layout and prepare an external recovery path. Images from earlier experiments used different offsets. This project distributes no ROMs, device profiles, licensed firmware inputs or flashing scripts. Device identity stays local to the Python build workflow.
 
+## Documentation & Manuals
+
+- [Lenovo X380 Yoga Hardware Maintenance Manual (HMM) and User Guide](https://pcsupport.lenovo.com/us/en/products/laptops-and-netbooks/thinkpad-x-series-laptops/thinkpad-x380-yoga/20lj/document-userguide) — official Lenovo documentation for machine types 20LH and 20LJ.
+- Compal STORM3 / LA-F421P Rev. 1.0 — motherboard schematic reference (not distributed here).
+
 ## Source and credits
 
 - [Original X380 Yoga port by Abdelkader Boudih](https://review.coreboot.org/c/coreboot/+/94130) and [coreboot board documentation](https://github.com/coreboot/coreboot/blob/e28e52d7d54aef69f7c4400caed830d008406b39/Documentation/mainboard/lenovo/skylake.md)
