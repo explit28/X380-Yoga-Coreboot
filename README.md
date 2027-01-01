@@ -1,7 +1,5 @@
 # Lenovo ThinkPad X380 Yoga — coreboot & EDK2
 
-**26.12 series** · **16 GiB hardware tested** · **Editable EC version in Platform Setup** · 31 December 2026
-
 [Build guide](Documentation/BUILD.md) · [Platform Setup](Documentation/PLATFORM-SETUP.md) · [Hardware](Documentation/HARDWARE-COMPATIBILITY.md) · [Battery diagnostics](Documentation/BATTERY.md) · [Changes](Documentation/RELEASE-NOTES.md) · [Deutsch](README.de.md)
 
 <p align="center">
